@@ -1,0 +1,26 @@
+BestellNr;Datum;Kategorie;Produkt;Menge;Einzelpreis CHF;Rabatt
+2001;03.11.2026;Elektronik;Kopfhörer;2;79.90;0%
+2002;03.11.2026;Büro;Notizblock A5;10;3.50;5%
+2003;04.11.2026;elektronik;USB-C Kabel;5;12.90;10%
+2004;04.11.2026;Haushalt;Wasserkocher;1;49.00;0%
+2005;2026-11-05;Küche;Pfanne 28 cm;2;64.50;15%
+2006;05.11.2026;Buero;Ordner breit;20;4,20;10%
+2007;05.11.2026; Elektronik ;Maus kabellos;3;CHF 29.90;0%
+2008;06.11.2026;Haushalt;Staubsaugerbeutel;;8.90;0%
+2009;06.11.2026;Küche;Messerset;1;;20%
+2010;07.11.2026;ELEKTRONIK;Kopfhörer;1;79.90;10%
+2011;07.11.2026;Büro;Kugelschreiber 10er;4;6.90;0%
+2012;08.11.2026;Kueche;Schneidebrett;3;19.90;0.05
+2013;08.11.2026;Haushalt;Wasserkocher;2;49.00;10%
+2014;09.11.2026;Elektronik;Powerbank;-2;39.90;0%
+2011;07.11.2026;Büro;Kugelschreiber 10er;4;6.90;0%
+2015;10.11.2026;büro;Ordner breit;15;4.20;
+2016;10.11.2026;Küche;Messerset;2;89.00;0%
+2017;11.11.2026;Elektronik;USB-C Kabel;8;;5%
+2018;11.11.2026;Haushalt ;Staubsaugerbeutel;6;8.90;0%
+2019;12.11.2026;Küche;Pfanne 28 cm;1;64.50;0%
+2020;12.11.2026;Elektronik;Maus kabellos;2;29.90;20%
+2021;13.11.2026;Büro;Notizblock A5;;3.50;0%
+2022;13.11.2026;Haushalt;Bügeleisen;1;59.90;5%
+2023;14.11.2026;Elektronik;Powerbank;3;39.90;10%
+2024;14.11.2026;Küche;Schneidebrett;2;19,90;0%

@@ -1,0 +1,126 @@
+﻿Transaktions-ID,Datum,Kategorie,Produkt/Dienstleistung,Preis CHF,Menge,Rabatt CHF,Zahlungskanal
+A10-T001,2024-03-22,Süsses & Take-away,Leistung 01,156.00,1,0.00,Rechnung
+A10-T002,2023-12-28,Süsses & Take-away,Leistung 02,225.00,1,0.00,Karte
+A10-T003,2024-08-08,Süsses & Take-away,Leistung 03,187.00,1,0.00,Karte
+A10-T004,2025-05-14,Süsses & Take-away,Leistung 04,253.00,1,0.00,Twint
+A10-T005,2025-06-03,Süsses & Take-away,Leistung 05,231.00,1,0.00,Karte
+A10-T006,2025-08-21,Süsses & Take-away,Leistung 06,148.00,1,0.00,Rechnung
+A10-T007,2024-11-26,Süsses & Take-away,Leistung 07,255.00,1,0.00,Rechnung
+A10-T008,2024-04-14,Süsses & Take-away,Leistung 08,220.00,1,0.00,Karte
+A10-T009,2024-01-11,Süsses & Take-away,Leistung 09,189.00,1,0.00,Rechnung
+A10-T010,2023-08-25,Süsses & Take-away,Leistung 10,245.00,1,0.00,Bar
+A10-T011,2025-05-25,Süsses & Take-away,Leistung 11,175.00,1,0.00,Rechnung
+A10-T012,2024-10-22,Süsses & Take-away,Leistung 12,168.00,1,0.00,Twint
+A10-T013,2023-02-15,Süsses & Take-away,Leistung 13,197.00,1,0.00,Karte
+A10-T014,2024-11-15,Süsses & Take-away,Leistung 14,258.00,1,0.00,Rechnung
+A10-T015,2025-02-01,Süsses & Take-away,Leistung 15,191.00,1,0.00,Twint
+A10-T016,2023-10-07,Süsses & Take-away,Leistung 16,216.00,1,0.00,Twint
+A10-T017,2024-06-12,Süsses & Take-away,Leistung 17,233.00,1,0.00,Rechnung
+A10-T018,2023-04-07,Süsses & Take-away,Leistung 18,217.00,1,0.00,Karte
+A10-T019,2024-01-17,Süsses & Take-away,Leistung 19,172.00,1,0.00,Twint
+A10-T020,2024-02-27,Süsses & Take-away,Leistung 20,74.00,1,0.00,Rechnung
+A10-N001,2023-09-12,Bäckerei & Café,Nussgipfel,3.40,2,0.68,Twint
+A10-N002,2024-02-25,Mittagessen,Älplermagronen,18.00,1,0.00,Karte
+A10-N003,2025-03-22,Catering,Apéro-Platte,38.00,1,0.00,Twint
+A10-N004,2025-03-02,Bäckerei & Café,Birchermüesli,7.80,3,0.00,Bar
+A10-N005,2025-04-08,Mittagessen,Tagessuppe,9.50,2,1.90,Rechnung
+A10-N006,2025-01-12, CATERING ,Fruchtkorb,24.00,2,0.00,Rechnung
+A10-N007,10.10.2025,Bäckerei & Café,Kaffee Crème,4.60,2,0.92,Karte
+A10-N008,2023-06-20,Mittagessen,Salat klein,"CHF 7,00",2,0.00,Twint
+A10-N009,2025-08-31,Catering,Apéro-Platte,3800.00,3,0.00,Bar
+A10-N010,2024-07-22,Bäckerei & Café,Kaffee Crème,,1,0.46,Karte
+A10-N011,2024-07-24,Mittagessen,Tagessuppe,9.50,,0.00,Karte
+A10-N012,2024-06-13, CATERING ,Sandwich-Box,14.50,3,0.00,Rechnung
+A10-N013,19.01.2023,Bäckerei & Café,Kaffee Crème,4.60,1,0.00,Bar
+A10-N014,2023-05-08,Mittagessen,Älplermagronen,"CHF 18,00",2,0.00,Twint
+A10-N015,2024-05-03,Catering,Sandwich-Box,1450.00,3,0.00,Bar
+A10-N016,2025-04-15,Bäckerei & Café,Gipfeli,,1,0.22,Rechnung
+A10-N017,2023-04-15,Mittagessen,Tagessuppe,9.50,,0.00,Rechnung
+A10-N018,2023-11-20, CATERING ,Sandwich-Box,14.50,1,0.00,Rechnung
+A10-N019,12.11.2024,Bäckerei & Café,Nussgipfel,3.40,1,0.00,Karte
+A10-N020,2023-12-04,Mittagessen,Tagessuppe,"CHF 9,50",1,0.00,Rechnung
+A10-N021,2025-02-06,Catering,Fruchtkorb,2400.00,1,0.00,Bar
+A10-N022,2024-08-05,Bäckerei & Café,Nussgipfel,,1,0.34,Bar
+A10-N023,2023-02-07,Mittagessen,Rösti mit Ei,16.50,,4.95,Twint
+A10-N024,2023-01-16, CATERING ,Fruchtkorb,24.00,2,0.00,Bar
+A10-N025,10.10.2023,Bäckerei & Café,Nussgipfel,3.40,3,0.00,Twint
+A10-N026,2025-05-02,Mittagessen,Tagessuppe,9.50,2,0.00,Twint
+A10-N027,2025-06-19,Catering,Apéro-Platte,38.00,2,0.00,Rechnung
+A10-N028,2023-10-29,Bäckerei & Café,Kaffee Crème,4.60,1,0.46,Rechnung
+A10-N029,2024-10-17,Mittagessen,Salat klein,7.00,1,0.00,Bar
+A10-N030,2024-06-02,Catering,Fruchtkorb,24.00,1,2.40,Twint
+A10-N031,2025-03-10,Bäckerei & Café,Kaffee Crème,4.60,1,0.00,Bar
+A10-N032,2024-01-01,Mittagessen,Rösti mit Ei,16.50,1,0.00,Rechnung
+A10-N033,2023-03-18,Catering,Sandwich-Box,14.50,2,0.00,Karte
+A10-N034,2023-10-21,Bäckerei & Café,Kaffee Crème,4.60,2,0.00,Bar
+A10-N035,2023-07-15,Mittagessen,Rösti mit Ei,16.50,1,0.00,Rechnung
+A10-N036,2023-04-21,Catering,Apéro-Platte,38.00,1,0.00,Rechnung
+A10-N037,2024-06-12,Bäckerei & Café,Nussgipfel,3.40,3,0.00,Rechnung
+A10-N038,2024-09-28,Mittagessen,Älplermagronen,18.00,1,0.00,Twint
+A10-N039,2023-12-03,Catering,Sandwich-Box,14.50,3,0.00,Rechnung
+A10-N040,2025-12-03,Bäckerei & Café,Gipfeli,2.20,3,0.00,Rechnung
+A10-N041,2023-06-14,Mittagessen,Salat klein,7.00,1,0.00,Bar
+A10-N042,2025-08-13,Catering,Fruchtkorb,24.00,1,0.00,Twint
+A10-N043,2023-04-09,Bäckerei & Café,Birchermüesli,7.80,1,0.00,Twint
+A10-N044,2023-03-10,Mittagessen,Älplermagronen,18.00,3,0.00,Twint
+A10-N045,2025-12-27,Catering,Sandwich-Box,14.50,1,0.00,Twint
+A10-N046,2025-07-07,Bäckerei & Café,Kaffee Crème,4.60,2,0.92,Bar
+A10-N047,2023-02-23,Mittagessen,Tagessuppe,9.50,1,0.00,Karte
+A10-N048,2025-09-10,Catering,Apéro-Platte,38.00,1,0.00,Bar
+A10-N049,2023-05-07,Bäckerei & Café,Kaffee Crème,4.60,1,0.00,Twint
+A10-N050,2023-12-17,Mittagessen,Rösti mit Ei,16.50,2,0.00,Bar
+A10-N051,2024-11-06,Catering,Sandwich-Box,14.50,1,0.00,Twint
+A10-N052,2024-07-08,Bäckerei & Café,Nussgipfel,3.40,2,0.00,Bar
+A10-N053,2023-01-02,Mittagessen,Salat klein,7.00,2,0.00,Karte
+A10-N054,2025-04-27,Catering,Apéro-Platte,38.00,2,7.60,Karte
+A10-N055,2024-09-09,Bäckerei & Café,Birchermüesli,7.80,3,0.00,Karte
+A10-N056,2023-03-21,Mittagessen,Rösti mit Ei,16.50,3,0.00,Rechnung
+A10-N057,2025-01-17,Catering,Fruchtkorb,24.00,1,0.00,Karte
+A10-N058,2025-01-27,Bäckerei & Café,Gipfeli,2.20,3,0.00,Rechnung
+A10-N059,2024-03-16,Mittagessen,Salat klein,7.00,3,0.00,Rechnung
+A10-N060,2025-02-19,Catering,Apéro-Platte,38.00,3,11.40,Karte
+A10-N061,2025-07-15,Bäckerei & Café,Kaffee Crème,4.60,3,0.00,Twint
+A10-N062,2024-10-02,Mittagessen,Älplermagronen,18.00,2,0.00,Bar
+A10-N063,2024-11-06,Catering,Sandwich-Box,14.50,1,1.45,Twint
+A10-N064,2023-11-16,Bäckerei & Café,Gipfeli,2.20,1,0.22,Bar
+A10-N065,2025-05-11,Mittagessen,Tagessuppe,9.50,3,0.00,Rechnung
+A10-N066,2024-08-22,Catering,Apéro-Platte,38.00,2,0.00,Karte
+A10-N067,2023-01-26,Bäckerei & Café,Gipfeli,2.20,3,0.66,Twint
+A10-N068,2024-10-31,Mittagessen,Salat klein,7.00,1,0.00,Twint
+A10-N069,2023-01-29,Catering,Kaffeepause,8.50,3,0.00,Rechnung
+A10-N070,2023-02-22,Bäckerei & Café,Birchermüesli,7.80,1,0.78,Karte
+A10-N071,2025-04-12,Mittagessen,Älplermagronen,18.00,1,0.00,Twint
+A10-N072,2023-10-11,Catering,Fruchtkorb,24.00,1,0.00,Rechnung
+A10-N073,2023-04-13,Bäckerei & Café,Gipfeli,2.20,1,0.22,Twint
+A10-N074,2025-12-01,Mittagessen,Salat klein,7.00,2,1.40,Bar
+A10-N075,2023-11-28,Catering,Fruchtkorb,24.00,1,0.00,Bar
+A10-N076,2024-04-18,Bäckerei & Café,Nussgipfel,3.40,1,0.00,Rechnung
+A10-N077,2024-04-26,Mittagessen,Tagessuppe,9.50,1,0.95,Rechnung
+A10-N078,2025-05-10,Catering,Sandwich-Box,14.50,1,1.45,Karte
+A10-N079,2024-01-15,Bäckerei & Café,Birchermüesli,7.80,2,0.00,Bar
+A10-N080,2024-01-03,Mittagessen,Rösti mit Ei,16.50,1,0.00,Karte
+A10-N081,2023-10-18,Catering,Fruchtkorb,24.00,1,0.00,Twint
+A10-N082,2024-10-28,Bäckerei & Café,Gipfeli,2.20,1,0.00,Karte
+A10-N083,2023-06-15,Mittagessen,Salat klein,7.00,3,0.00,Rechnung
+A10-N084,2024-11-11,Catering,Sandwich-Box,14.50,2,0.00,Rechnung
+A10-N085,2025-10-02,Bäckerei & Café,Gipfeli,2.20,2,0.00,Karte
+A10-N086,2025-11-17,Mittagessen,Tagessuppe,9.50,1,0.95,Twint
+A10-N087,2023-07-17,Catering,Fruchtkorb,24.00,1,0.00,Rechnung
+A10-N088,2025-08-12,Bäckerei & Café,Kaffee Crème,4.60,3,0.00,Karte
+A10-N089,2023-10-10,Mittagessen,Tagessuppe,9.50,2,0.00,Bar
+A10-N090,2024-03-12,Catering,Sandwich-Box,14.50,1,0.00,Karte
+A10-N091,2024-09-27,Bäckerei & Café,Birchermüesli,7.80,1,0.00,Rechnung
+A10-N092,2025-10-02,Mittagessen,Tagessuppe,9.50,1,0.00,Bar
+A10-N093,2025-02-19,Catering,Fruchtkorb,24.00,2,0.00,Karte
+A10-N094,2023-04-22,Bäckerei & Café,Kaffee Crème,4.60,1,0.46,Rechnung
+A10-N095,2023-05-31,Mittagessen,Älplermagronen,18.00,2,0.00,Twint
+A10-N096,2024-12-17,Catering,Sandwich-Box,14.50,3,4.35,Bar
+A10-N097,2023-10-20,Bäckerei & Café,Birchermüesli,7.80,2,1.56,Bar
+A10-N098,2025-05-11,Mittagessen,Älplermagronen,18.00,1,0.00,Karte
+A10-N099,2025-08-14,Catering,Fruchtkorb,24.00,1,2.40,Karte
+A10-N100,2025-08-23,Bäckerei & Café,Gipfeli,2.20,2,0.44,Rechnung
+A10-N001,2023-09-12,Bäckerei & Café,Nussgipfel,3.40,2,0.68,Twint
+A10-N002,2024-02-25,Mittagessen,Älplermagronen,18.00,1,0.00,Karte
+A10-N003,2025-03-22,Catering,Apéro-Platte,38.00,1,0.00,Twint
+A10-N004,2025-03-02,Bäckerei & Café,Birchermüesli,7.80,3,0.00,Bar
+A10-N005,2025-04-08,Mittagessen,Tagessuppe,9.50,2,1.90,Rechnung
