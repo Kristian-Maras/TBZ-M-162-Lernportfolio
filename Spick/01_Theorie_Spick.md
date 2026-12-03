@@ -742,3 +742,126 @@ Methode aus dem Unterricht (funktioniert immer, auch wenn Daten nicht nebeneinan
 - **E-Mail = semi-strukturiert**. **Word = schwach, Excel = mässig, Datenbank = stark strukturiert**.
 - **Modellierung** = in ein Schema bringen, Nachteil **Informationsverlust**.
 - **SVG = Vektorgrafik**, PNG/JPG/GIF = Pixelgrafik.
+
+---
+
+## 15. Ergänzungen und Stichwort-Lexikon (A–Z)
+
+> Zusätzliche Fakten und **Synonyme**, damit Ctrl+F auch dann trifft, wenn die Prüfung ein anderes Wort benutzt.
+
+### Ergänzungen nach Thema
+
+**Strukturierte / unstrukturierte Daten**
+- **Wissenstreppe** (Tag 1): **Zeichen → Daten → Information → Wissen** (→ Handeln → Kompetenz). Zeichen + Syntax = Daten; Daten + Bedeutung/Kontext = Information; vernetzte Information = Wissen.
+- **Strukturierte Daten haben Metadaten** (z. B. Spaltennamen, Datentypen, Schema). Unstrukturierten Daten fehlen sie meistens.
+- Strukturierte Daten kann man mit **SQL** abfragen und mit Excel direkt auswerten (Diagramme, Summen).
+- **Byte**: **1 Byte = 8 Bit**, damit sind **2⁸ = 256** Werte darstellbar; 7 Bit = 128 Werte.
+
+**Merkmals- und Skalentypen – welche Kennzahl ist sinnvoll?**
+| Skala | sinnvolle Kennzahlen / Operationen |
+|---|---|
+| nominal | Häufigkeit, **Modus** (häufigster Wert); nur = / ≠ |
+| ordinal | zusätzlich **Median**, Rang, sortieren (< >) |
+| kardinal | zusätzlich **Mittelwert** (Durchschnitt), Differenzen (+ −); Verhältnisskala auch «doppelt so viel» |
+- **Mittelwert** ist nur bei **kardinalskalierten** Daten sinnvoll (nicht bei Noten im strengen Sinn, nicht bei Farben).
+- Ein Merkmal kann gleichzeitig **nominal und häufbar** sein (z. B. Hobbys, Social-Media-Plattformen).
+
+**Datentypen**
+- Ganzzahl-Grössen: **BYTE = 8 Bit**, **SHORT / SMALLINT = 16 Bit**, **INT / INTEGER = 32 Bit** (ca. ±2.1 Milliarden), **LONG / BIGINT = 64 Bit**.
+- **FLOAT** (single precision, 32 Bit) vs. **DOUBLE** (double precision, 64 Bit): DOUBLE hat die **doppelte Genauigkeit** (mehr Nachkommastellen).
+- **DATE** = nur Datum · **TIME** = nur Uhrzeit · **DATETIME = Datum und Uhrzeit** · **TIMESTAMP** = Zeitpunkt (Datum und Uhrzeit, oft als Zahl seit einem Startzeitpunkt).
+- **NULL ist nicht dasselbe wie 0** und nicht dasselbe wie ein leerer Text "": NULL heisst «kein Wert / unbekannt».
+- Zahl als **Text** gespeichert → Excel kann nicht rechnen und kein Diagramm erstellen.
+
+**Datenstrukturen**
+- **Zweidimensionales / mehrdimensionales Array** = **Array von Arrays** (jedes Feld enthält wieder ein Array), z. B. eine Tabelle/Matrix.
+- **Baum**: hat **keine Zyklen** (Kreise); jeder Knoten ausser der Wurzel hat genau einen Elternknoten. **Graph**: darf Zyklen haben.
+- **Hashtabelle steht in Konkurrenz zu Baumstrukturen**: Hash = schneller direkter Zugriff, aber ungeordnet; Baum = geordnet, aber mehr Verwaltungsaufwand.
+- Einfügen/Löschen in der Mitte: bei der **verketteten Liste einfach** (nur Verweise ändern), beim **Array aufwendig** (Elemente verschieben).
+- **top / peek** lesen nur (kein Löschen); **pop** liest und entfernt.
+
+**Zeichencodierung**
+- **ASCII** wird mit **7 Bit** codiert, aber meist in **1 Byte** gespeichert (erstes Bit = 0).
+- **UTF-16** ist **nicht** immer 2 Byte: seltene Zeichen (z. B. Emojis) brauchen **4 Byte**.
+- **Unicode-Codepunkt**-Schreibweise: **U+0041** = «A», **U+00E4** = «ä», **U+20AC** = «€».
+- **BOM** (Byte Order Mark): optionale Kennung am Dateianfang (bei UTF-8: EF BB BF), damit Programme die Codierung erkennen.
+
+**Datensicherheit / Datenschutz**
+- **Verhaltensprofil**, **Persönlichkeitsprofil**, **Leistungsprofil** = Formen der **Profilbildung**.
+- Datenschutz (Schweiz, revDSG seit 2023) schützt **natürliche Personen**; Daten **juristischer Personen** (Firmen) sind nicht der Kern des Datenschutzes, aber oft **Geschäftsgeheimnisse** → Datensicherheit / Geheimhaltung (Vertraulichkeit).
+- **Verschlüsselung** ist eine Massnahme der Datensicherheit (Vertraulichkeit). Datenschutz verlangt **nicht**, dass alle Daten verschlüsselt werden, sondern angemessene Massnahmen.
+- **Zweckbindung**: Personendaten nur für den vorgesehenen Zweck verwenden.
+- Daten, die **keiner Person zugeordnet** werden können (anonym), fallen nicht unter den Datenschutz.
+- **Pseudonymisierte** Daten bleiben **personenbezogen** (Zuordnung möglich); die Zuordnungstabelle muss **separat** aufbewahrt werden.
+- Schutzziele (CIA): **Vertraulichkeit** (Confidentiality, geheim), **Integrität** (Integrity, unverändert/korrekt), **Verfügbarkeit** (Availability).
+
+**JSON**
+- Zwischen Schlüssel und Wert steht ein **Doppelpunkt** `:`; Paare und Array-Elemente werden mit **Komma** getrennt.
+- **Geschweifte Klammern** `{ }` = Objekt, **eckige Klammern** `[ ]` = Array.
+- **Leeres Objekt** `{}` und **leeres Array** `[]` sind gültig.
+- **Doppelte Schlüssel** im selben Objekt sind zu vermeiden (nicht eindeutig, Parser nehmen meist den letzten Wert).
+- Schlüssel sind Strings und dürfen **Leerzeichen im Schlüssel** enthalten (`"Vor Name": "Anna"`), solange sie in doppelten Anführungszeichen stehen.
+- In einem **Array dürfen verschiedene Datentypen** gemischt werden: `[1, "zwei", true, null, {"a": 1}]` ist gültig.
+- `null` (kein Wert) ist **nicht** dasselbe wie der String `"null"`; `1.5` ist eine Number, `"1.5"` ein String.
+- JSON stammt von **JavaScript**, ist aber **sprachunabhängig** – **nicht an Java gebunden** und kein Microsoft-Format.
+- **JSON ↔ XML**: JSON lässt sich einfach (oft automatisiert) **in XML umwandeln, ohne Daten zu verlieren** (beide hierarchisch). JSON ist kompakter (keine schliessenden Tags).
+- JSON ist ein **textbasiertes**, menschenlesbares Format (kein Binärformat). Syntaktisch gültiges JSON ist nicht automatisch inhaltlich korrekt (dafür **JSON Schema**).
+
+**Diagramme**
+- Die **Legende erklärt**, welche **Farbe/Form zu welcher Datenreihe** gehört; bei **einer** Serie meist nicht nötig, bei **mehreren** Serien nötig.
+- **Kreisdiagramm** kann **keine negativen Werte** darstellen (Anteile am Ganzen); mehrere Serien → **mehrere Kreisdiagramme**.
+- **Balkendiagramm** bei **langen Beschriftungen** (Kategorienamen) und vielen Kategorien.
+- **Kuchendiagramm** = Kreisdiagramm. **Säulendiagramm** = vertikal, **Balkendiagramm** = horizontal.
+- **Streudiagramm** = XY-Diagramm = Punktdiagramm (Zusammenhang / Korrelation zweier Zahlenwerte).
+
+### Stichwort-Lexikon (Synonyme → Bedeutung)
+
+| Stichwort / Synonym | Bedeutung, siehe |
+|---|---|
+| Aggregieren | zusammenfassen (Summe, Anzahl) |
+| Anonymisierung | Personenbezug endgültig entfernt (§7) |
+| Array, Feld, Liste | Werte gleichen Typs mit Index (§5) |
+| Assoziatives Array, Dictionary, Map | Zugriff über Schlüssel (§5) |
+| Balkendiagramm | horizontal, viele Kategorien (§9) |
+| BLOB | Binary Large Object, Bild/Audio/Video (§4) |
+| Boolean, logischer Wert, Wahrheitswert | TRUE/FALSE (§4) |
+| Character, CHAR, Zeichen | einzelnes Zeichen (§4) |
+| CLOB | Character Large Object, langer Text (§4) |
+| Codepage, Zeichensatztabelle | länderspezifische 8-Bit-Belegung (§6) |
+| CSV | Comma-Separated Values, Text mit Trennzeichen (§2, §12) |
+| Delimiter, Separator, Trennzeichen | trennt Spalten beim Import (§12) |
+| Dequeue / Enqueue | aus Queue nehmen / in Queue stellen (§5) |
+| Diskret | abzählbar (§3) |
+| Dublette, Duplikat | doppelter Datensatz → Redundanz (§10) |
+| FIFO | First In, First Out → Queue (§5) |
+| Festkommazahl, Dezimalzahl, DECIMAL, NUMERIC, CURRENCY | exakt, Geld (§4) |
+| Gleitkommazahl, FLOAT, DOUBLE, REAL | Mantisse + Exponent (§4) |
+| Halde, Haufen | Heap (§5) |
+| Häufbar / Mehrfachnennung | mehrere Antworten möglich (§3) |
+| Hashtabelle, Streuwerttabelle | Position berechnet (§5) |
+| Integrität | Daten vollständig, korrekt, unverändert (§7) |
+| Kardinalskala, metrische Skala | Rangordnung + Abstände (§3) |
+| Kellerspeicher, Stapelspeicher, Stack | LIFO (§5) |
+| Knoten, Kante | Bausteine eines Graphen/Baums (§5) |
+| Konkatenation | Zeichenketten zusammensetzen (§4) |
+| Kreisdiagramm, Kuchendiagramm, Tortendiagramm | Anteile (§9) |
+| LIFO | Last In, First Out → Stack (§5) |
+| Merkmal, Variable, Attribut | Eigenschaft, die erhoben wird (§3) |
+| Ausprägung | möglicher Wert eines Merkmals (§3) |
+| Metadaten | Daten über Daten (§1) |
+| Modellierung | in ein Schema bringen (§1) |
+| Nominalskala | keine Rangordnung (§3) |
+| Ordinalskala, Rangskala | Rangordnung (§3) |
+| Pointer, Zeiger, Referenz | Speicheradresse (§4) |
+| Priority Queue, Vorrangwarteschlange, Prioritätswarteschlange | höchste Priorität zuerst (§5) |
+| Pseudonymisierung | Kennzeichen statt Name, umkehrbar (§7) |
+| Record, Datensatz, Tupel, Verbund, STRUCT | zusammengehörige Werte (§4, §5) |
+| Redundanz | Info mehrfach gespeichert (§10) |
+| Säulendiagramm | vertikal, Kategorien (§9) |
+| Semi-strukturiert | teilweise strukturiert, z. B. E-Mail (§1) |
+| Stetig, kontinuierlich | nicht abzählbar (§3) |
+| String, Zeichenkette, VARCHAR, TEXT | Text (§4) |
+| Textqualifizierer | " oder ' um Texte beim Import (§12) |
+| Tupel | Datensatz, Tabellenzeile (§5) |
+| Warteschlange, Queue | FIFO (§5) |
+| XY-Diagramm, Punktdiagramm, Streudiagramm | zwei Zahlenwerte (§9) |
