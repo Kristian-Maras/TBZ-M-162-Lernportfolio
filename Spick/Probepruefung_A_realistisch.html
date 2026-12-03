@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M162 Realistische Probeprüfung</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<style>
+/* VOICE: ruhig, sachlich, wie ein Moodle-Test – nur schöner
+   IDEA: Prüfungsbogen mit K-Prim-Tabellen und Stoppuhr
+   PICTURE: Tabelle richtig/falsch pro Aussage, grosse Uhr oben, Resultat als Punktzahl
+   COLOUR and TYPE: Weiss, Tinte, Ultramarin; Grün richtig, Rot falsch; Inter
+   LAYOUT: eine Spalte, Kopfzeile sticky mit Timer */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d0e18);--ink:light-dark(#14110f,#e9e9f2);--mute:light-dark(#5d6170,#a3a7b8);--line:light-dark(#e3e5ec,#262a3d);--soft:light-dark(#f6f7fa,#151827);--blue:light-dark(#1d2bd8,#8d97ff);--blueSoft:light-dark(#eceefe,#1c2150);--ok:light-dark(#127a43,#5fd39a);--okSoft:light-dark(#e3f3e8,#123222);--bad:light-dark(#b4232c,#ff8a90);--badSoft:light-dark(#fbe9e9,#3a1619);--half:light-dark(#9a5b00,#ffc46b);--halfSoft:light-dark(#fdf1dc,#33260d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:980px;margin:0 auto;padding:0 max(4vw,14px)}
+header.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 93%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.bar .wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-block:10px}
+.brand{font-weight:700}
+.clock{margin-left:auto;font:700 22px/1 "JetBrains Mono",monospace;font-variant-numeric:tabular-nums;padding:8px 12px;border-radius:10px;background:var(--soft)}
+.clock.low{color:var(--bad);background:var(--badSoft)}
+.prog{font-size:14px;color:var(--mute)}
+h1{font-size:clamp(30px,5vw,44px);line-height:1.1;margin:40px 0 8px}
+h2{font-size:22px;margin:0 0 4px}
+.lead{color:var(--mute);font-size:17px;max-width:65ch}
+.intro{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px;margin:22px 0}
+.stat{border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.stat b{display:block;font-size:26px}
+.stat span{color:var(--mute);font-size:14px}
+button{font:600 16px Inter,sans-serif;border:1px solid var(--blue);background:var(--blue);color:#fff;border-radius:10px;padding:12px 20px;min-height:46px;cursor:pointer}
+button.ghost{background:transparent;color:var(--blue)}
+button:focus-visible,input:focus-visible{outline:3px solid color-mix(in srgb,var(--blue) 45%,transparent);outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+label.opt{display:flex;gap:8px;align-items:center;font-size:15px;cursor:pointer}
+.q{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:20px 20px 8px;margin:22px 0}
+.q .task{margin:4px 0 4px}
+.q .rule{font-style:italic;color:var(--mute);font-size:14px;margin:0 0 12px}
+pre{background:var(--bg);border:3px solid #c62828;border-radius:10px;padding:12px 16px;font:14px/1.5 "JetBrains Mono",monospace;overflow-x:auto;max-width:420px}
+table{border-collapse:collapse;width:100%;background:var(--bg);margin:6px 0 14px}
+th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:middle}
+th{font-weight:700}
+td.rf,th.rf{width:76px;text-align:center}
+td.rf input{width:22px;height:22px;accent-color:var(--blue);cursor:pointer}
+tr.okR td{background:var(--okSoft)}tr.badR td{background:var(--badSoft)}
+.mark{font-weight:700}.mark.ok{color:var(--ok)}.mark.no{color:var(--bad)}
+.expl{font-size:14px;color:var(--mute);margin-top:4px}
+.pts{display:inline-block;font-weight:700;font-size:14px;padding:3px 10px;border-radius:99px;margin-left:8px}
+.pts.full{background:var(--okSoft);color:var(--ok)}.pts.half{background:var(--halfSoft);color:var(--half)}.pts.zero{background:var(--badSoft);color:var(--bad)}
+.result{border:1px solid var(--line);border-radius:14px;padding:20px;margin:26px 0;display:flex;gap:24px;flex-wrap:wrap;align-items:center}
+.big{font:700 54px/1 Inter,sans-serif}
+.hidden{display:none}
+.missing{outline:2px solid var(--half);outline-offset:2px}
+footer{padding:30px 0 60px;color:var(--mute);font-size:14px}
+@media(max-width:600px){th,td{padding:8px}td.rf,th.rf{width:52px}.q{padding:14px 12px 4px}}
+.ctx{background:var(--bg);border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:8px;padding:10px 14px;margin:8px 0 12px;font-size:15px}.ctx table{margin:6px 0}.ctx td,.ctx th{padding:6px 8px}
+</style>
+</head>
+<body>
+<header class="bar"><div class="wrap"><span class="brand">M162 · LB1 Theorie · Probeprüfung A</span><span class="prog" id="prog"></span><span class="clock" id="clock">20:00</span></div></header>
+<main class="wrap">
+<section id="start">
+<h1>Realistische Probeprüfung</h1>
+<p class="lead">Theorie-Teil LB1 wie auf Moodle: 8 Fragen mit Fallbeispielen, je 4–6 Aussagen richtig oder falsch. 20 Minuten. Hilfsmittel wie an der Prüfung (eigener Spick) sind erlaubt.</p>
+<div class="intro">
+ <div class="stat"><b>8</b><span>Fragen, eine pro Lernziel</span></div>
+ <div class="stat"><b>43</b><span>Aussagen total</span></div>
+ <div class="stat"><b>20 Min</b><span>danach automatisch abgegeben</span></div>
+ <div class="stat"><b>K-Prim</b><span>0 Fehler = 1 · 1 Fehler = ½ · mehr = 0</span></div>
+</div>
+<div class="row"><button id="go">Prüfung starten</button><label class="opt"><input type="checkbox" id="noTimer"> ohne Zeitlimit</label></div>
+</section>
+<div id="res"></div>
+<form id="exam" class="hidden" novalidate></form>
+</main>
+<footer><div class="wrap">Probeprüfung A · eigene Fragen auf Basis der Unterlagen GitLab ch-tbz-it/Stud/m162 (Branch KES). Keine Original-Prüfung.</div></footer>
+<script>
+{
+const R=true,F=false;
+const EXAM=[
+{t:"Strukturierte und unstrukturierte Daten",ctx:"Ein Online-Shop speichert <b>Bestellungen</b> in einer relationalen Datenbank, <b>Kundenbewertungen</b> als Freitext und <b>Produktfotos</b> als JPG-Dateien.",st:[
+["Die Bestellungen in der Datenbank sind stark strukturiert, weil die Tabellen in definierter Beziehung zueinander stehen.",R,"Datenbank = stark strukturiert."],
+["Die Kundenbewertungen lassen sich ohne weitere Verarbeitung genauso einfach automatisch auswerten wie die Bestellungen.",F,"Freitext ist unstrukturiert, braucht z. B. Text-Mining."],
+["Die Produktfotos sind bezüglich ihres Inhalts unstrukturiert, obwohl die Bilddatei selbst in einem festen Format (Pixelraster) gespeichert ist.",R,"Information unstrukturiert, Speicherung strukturiert."],
+["Werden die Freitextbewertungen nachträglich in eine Skala von 1 bis 5 überführt, geht dabei keinerlei Information verloren.",F,"Modellierung kann zu Informationsverlust führen."]]},
+{t:"Merkmalstypen und Skalentypen",ctx:'Ausschnitt aus einem Fragebogen zum Arbeitsweg:<table><tr><th>Nr.</th><th>Frage</th><th>Antwort</th></tr><tr><td>1</td><td>Postleitzahl Wohnort</td><td>Zahl, z. B. 8005</td></tr><tr><td>2</td><td>Wie zufrieden sind Sie mit Ihrem Arbeitsweg?</td><td>sehr zufrieden / zufrieden / unzufrieden / sehr unzufrieden</td></tr><tr><td>3</td><td>Dauer des Arbeitswegs</td><td>Minuten</td></tr><tr><td>4</td><td>Welche Verkehrsmittel nutzen Sie?</td><td>Mehrfachauswahl: Bus, Tram, Zug, Velo, Auto</td></tr><tr><td>5</td><td>Anzahl Kinder im Haushalt</td><td>0, 1, 2, …</td></tr></table>',st:[
+["Frage 1 liefert kardinalskalierte Daten, da Postleitzahlen aus Zahlen bestehen.",F,"PLZ = nominal, Rechnen ergibt keinen Sinn."],
+["Frage 2 liefert ordinalskalierte Daten.",R,"Rangordnung, Abstände nicht interpretierbar."],
+["Bei Frage 3 kann man sinnvoll sagen, dass 40 Minuten doppelt so lang sind wie 20 Minuten.",R,"Verhältnisskala (natürlicher Nullpunkt)."],
+["Frage 4 liefert häufbare Daten.",R,"Mehrfachauswahl."],
+["Frage 5 liefert stetige Daten.",F,"Anzahl ist abzählbar → diskret."],
+["Frage 5 ist kardinalskaliert.",R,"Rangordnung und gleiche Abstände, Nullpunkt."]]},
+{t:"Datentypen",ctx:"Eine Tabelle <b>Mitarbeiter</b> soll folgende Felder erhalten: Name, Geburtsdatum, Monatslohn in CHF, Teilzeit (ja/nein) und ein Foto.",st:[
+["Für den Monatslohn ist eine Gleitkommazahl (FLOAT) besser geeignet als eine Festkommazahl (DECIMAL), weil sie genauer rechnet.",F,"Für Geld Festkomma: exakt, keine Rundungsfehler."],
+["Für das Feld Teilzeit eignet sich der Datentyp BOOLEAN.",R,"TRUE / FALSE."],
+["Das Foto kann als BLOB gespeichert werden.",R,"Binary Large Object."],
+["Für den Namen eignet sich VARCHAR, da Namen unterschiedlich lang sind.",R,"Zeichenkette variabler Länge."],
+["Das Geburtsdatum sollte als String gespeichert werden, damit man damit (z. B. für das Alter) rechnen kann.",F,"Rechnen geht mit DATE, nicht mit Text."]]},
+{t:"Datenstrukturen",ctx:"Ordnen Sie den Situationen passende Datenstrukturen zu.",st:[
+["Für den «Zurück»-Button eines Browsers (zuletzt besuchte Seite zuerst) eignet sich ein Stack.",R,"LIFO."],
+["Druckaufträge, die in der Reihenfolge ihres Eingangs gedruckt werden sollen, verwaltet man am besten in einem Stack.",F,"Reihenfolge des Eingangs = FIFO = Queue."],
+["In einer Notaufnahme, in der schwere Fälle vor leichten behandelt werden, entspricht das Vorgehen einer Vorrangwarteschlange (Priority Queue).",R,"Höchste Priorität zuerst."],
+["Ein Baum ist ein Graph, bei dem jeder Knoten mit jedem anderen Knoten direkt verbunden ist.",F,"Baum: eine eingehende, mehrere ausgehende Verbindungen, keine Zyklen."],
+["Eine Hashtabelle eignet sich, wenn man über einen Schlüssel (z. B. Personalnummer) sehr schnell auf einen Datensatz zugreifen will.",R,"Position wird berechnet."],
+["Bei einer verketteten Liste muss beim Einfügen eines Elements in der Mitte die ganze Liste neu angelegt werden.",F,"Nur die Verweise werden angepasst."]]},
+{t:"Zeichencodierung",ctx:'Eine Textdatei ist in <b>UTF-8</b> gespeichert und enthält folgende Bytes (hexadezimal):<pre style="max-width:none;border-color:var(--line)">47 72 C3 BC 65 7A 69</pre>Die Datei zeigt korrekt geöffnet das Wort «Grüezi».',st:[
+["Die Datei besteht aus 7 Byte, stellt aber nur 6 Zeichen dar.",R,"G r ü e z i = 6 Zeichen, ü braucht 2 Byte."],
+["Das Zeichen «ü» wird mit 2 Byte (C3 BC) codiert; das erkennt man daran, dass das erste Byte mit der Bitfolge 110 beginnt.",R,"C3 = 11000011 → 110 = 2-Byte-Zeichen."],
+["Das Byte 47 (hex) steht für den Buchstaben «G», genau wie im ASCII-Code.",R,"47 hex = 71 dez = G; UTF-8 ist ASCII-kompatibel."],
+["Wird dieselbe Datei als ISO 8859-1 (Latin-1) geöffnet, wird «ü» trotzdem korrekt angezeigt.",F,"Es erscheint «Ã¼» (Mojibake)."],
+["In UTF-32 würde dasselbe Wort 24 Byte benötigen.",R,"6 Zeichen × 4 Byte."]]},
+{t:"Datensicherheit und Datenschutz",ctx:"Eine Fitness-App speichert pro Nutzer: E-Mail-Adresse, tägliche Schrittzahl, GPS-Routen der Läufe mit Uhrzeit und Puls. Die Firma möchte die Daten auswerten.",st:[
+["Die GPS-Routen sind personenbezogene Daten, auch wenn kein Name gespeichert ist.",R,"Bestimmbare Person (Wohnort, Gewohnheiten)."],
+["Werden Routen, Uhrzeiten und Puls kombiniert, kann ein Profil entstehen, das besonders schützenswert ist.",R,"Profilbildung erhöht das Schutzbedürfnis."],
+["Für die Auswertung «durchschnittliche Schritte pro Wochentag» sollten nach dem Grundsatz der Datenminimierung nur die dafür nötigen Daten verwendet werden.",R,"Datenminimierung."],
+["Ersetzt die Firma die E-Mail-Adresse durch eine zufällige ID und bewahrt die Zuordnungstabelle separat auf, sind die Daten anonymisiert.",F,"Das ist Pseudonymisierung (umkehrbar)."],
+["Regelmässige Backups der App-Datenbank sind eine Massnahme des Datenschutzes und nicht der Datensicherheit.",F,"Backups = Datensicherheit."]]},
+{t:"JSON",code:'{\n  "klasse": "IA25a",\n  "lernende": [\n    { "name": "Lena", "alter": 17, "noten": [5.5, 4.5] },\n    { "name": "Jonas", "alter": "18", "noten": [] }\n  ],\n  "aktiv": true\n}',st:[
+["Das gezeigte JSON ist syntaktisch gültig.",R,"Schlüssel in \"\", kein Komma am Ende, leeres Array erlaubt."],
+["Der Wert von «lernende» ist ein Array, das zwei Objekte enthält.",R,"[ { }, { } ]."],
+["Bei Jonas ist der Wert von «alter» eine Zahl (Number).",F,"\"18\" steht in Anführungszeichen → String."],
+["Das leere Array bei den Noten von Jonas ist in JSON nicht erlaubt.",F,"[] ist gültig."],
+["Der unterschiedliche Datentyp von «alter» (17 und \"18\") ist ein Problem der Datenqualität, obwohl das JSON gültig ist.",R,"Syntaktisch gültig ≠ inhaltlich konsistent."],
+["Die Daten lassen sich ohne Anpassung der Struktur und ohne Informationsverlust direkt in eine einzige flache CSV-Tabelle übernehmen.",F,"Verschachtelte Arrays (noten) passen nicht direkt in eine flache Tabelle."]]},
+{t:"Diagrammtypen",ctx:"Eine Bäckerei hat folgende Daten: Umsatz pro Monat 2025 (12 Werte), Umsatzanteile der Produktgruppen (Brot 45 %, Gebäck 30 %, Kaffee 25 %) und den Jahresumsatz ihrer 12 Filialen.",st:[
+["Für die Entwicklung des Umsatzes über die 12 Monate eignet sich ein Liniendiagramm.",R,"Zeitverlauf."],
+["Die Anteile der drei Produktgruppen kann man mit einem Kreisdiagramm darstellen.",R,"Anteile am Ganzen, wenige Kategorien."],
+["Für den Vergleich der 12 Filialen ist ein Kreisdiagramm am besten geeignet, weil alle Filialen zusammen 100 % ergeben.",F,"Zu viele Kategorien (max. ~5) → Balken."],
+["Soll der Umsatz der 12 Filialen als Rangliste gezeigt werden, eignet sich ein nach Umsatz sortiertes Balkendiagramm.",R,"Viele Kategorien, Rangfolge."],
+["Beginnt die y-Achse beim Monatsumsatz bei 90'000 statt bei 0, wirken kleine Schwankungen grösser, als sie sind.",R,"Achsenmanipulation."],
+["Ein 3D-Kreisdiagramm macht die Anteile der Produktgruppen genauer ablesbar.",F,"3D verzerrt Proportionen."]]}
+];
+const TASK="Welche Aussagen in Bezug auf %T% sind <b>richtig</b>, welche Aussagen sind <b>falsch</b>?";
+const RULE="(Bewertung KPRIM: 0 Fehler volle Punktezahl, 1 Fehler halbe Punktezahl, mehr wie 1 Fehler keine Punkte)";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pick=a=>a[Math.random()*a.length|0];
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+let exam=[],tid=null,left=0,done=false;
+const $=s=>document.querySelector(s);
+
+function start(){
+  done=false;$('#res').innerHTML='';delete $('#exam').dataset.warned;
+  exam=EXAM;
+  $('#exam').innerHTML=exam.map((q,i)=>`<div class="q" id="q${i}"><h2>${i+1}. ${esc(q.t)}</h2>${q.ctx?`<div class="ctx">${q.ctx}</div>`:''}${q.code?`<p class="task">Gegeben ist folgendes JSON:</p><pre>${q.code.split('\n').map((l,n)=>`<span style="color:var(--mute)">${String(n+1).padStart(2)} </span>${esc(l)}`).join('\n')}</pre>`:''}<p class="task">${TASK.replace('%T%',q.code?'das oben abgebildete JSON und in Bezug auf JSON im Allgemeinen':esc(q.t))}</p><p class="rule">${RULE}</p><table><thead><tr><th class="rf">richtig</th><th class="rf">falsch</th><th>Aussage</th></tr></thead><tbody>${q.st.map((s,k)=>`<tr id="r${i}_${k}"><td class="rf"><input type="radio" name="a${i}_${k}" value="1" aria-label="richtig"></td><td class="rf"><input type="radio" name="a${i}_${k}" value="0" aria-label="falsch"></td><td>${s[0]}<div class="expl hidden"></div></td></tr>`).join('')}</tbody></table></div>`).join('')+`<div class="row" style="margin:10px 0 40px"><button type="submit">Abgeben</button><span class="prog">Nicht beantwortete Aussagen zählen als Fehler.</span></div>`;
+  $('#start').classList.add('hidden');$('#exam').classList.remove('hidden');
+  clearInterval(tid);
+  if($('#noTimer').checked){$('#clock').textContent='∞';$('#clock').classList.remove('low')}
+  else{left=20*60;tick();tid=setInterval(tick,1000)}
+  upd();window.scrollTo(0,0);
+}
+function tick(){const m=String(left/60|0).padStart(2,'0'),s=String(left%60).padStart(2,'0');$('#clock').textContent=`${m}:${s}`;$('#clock').classList.toggle('low',left<=120);if(left--<=0){clearInterval(tid);grade(true)}}
+function upd(){if(done)return;const n=document.querySelectorAll('#exam input:checked').length;$('#prog').textContent=`${n} / ${exam.reduce((a,q)=>a+q.st.length,0)} beantwortet`}
+function grade(auto){
+  if(done)return;done=true;clearInterval(tid);
+  let total=0;
+  exam.forEach((q,i)=>{
+    let err=0;
+    q.st.forEach((s,k)=>{
+      const v=document.querySelector(`input[name="a${i}_${k}"]:checked`);
+      const ans=v?v.value==='1':null;const ok=ans===s[1];if(!ok)err++;
+      const tr=$(`#r${i}_${k}`);tr.classList.add(ok?'okR':'badR');
+      tr.querySelectorAll('input').forEach(x=>x.disabled=true);
+      const ex=tr.querySelector('.expl');ex.classList.remove('hidden');
+      ex.innerHTML=`<span class="mark ${ok?'ok':'no'}">${ok?'✓':'✗'}</span> Lösung: <b>${s[1]?'richtig':'falsch'}</b>${ans===null?' · nicht beantwortet':''} — ${esc(s[2])}`;
+    });
+    const p=err===0?1:err===1?.5:0;total+=p;
+    $(`#q${i} h2`).insertAdjacentHTML('beforeend',`<span class="pts ${p===1?'full':p?'half':'zero'}">${p===1?'1':p?'½':'0'} / 1 Punkt · ${err} Fehler</span>`);
+  });
+  const pct=Math.round(total/8*100);
+  const note=Math.round((total/8*5+1)*2)/2;
+  $('#res').innerHTML=`<div class="result"><div><div class="big">${String(total).replace('.5','½').replace(/^0½/,'½')} / 8</div><div class="prog">Punkte (K-Prim)</div></div><div><b>${pct} %</b> · Note ca. <b>${note.toFixed(1)}</b> <span class="prog">(lineare Skala, nur Richtwert)</span><br><span class="prog">${auto?'Zeit abgelaufen – automatisch abgegeben. ':''}${pct>=80?'Sehr gut!':pct>=60?'Gut – lies die roten Aussagen nach.':'Schau die Erklärungen bei den roten Aussagen an und versuch es nochmals.'}</span></div><div class="row" style="margin-left:auto"><button id="again">Neue Prüfung</button></div></div>`;
+  $('#prog').textContent='abgegeben';
+  $('#again').addEventListener('click',start);
+  $('#res').scrollIntoView({behavior:'smooth'});
+}
+$('#go').addEventListener('click',start);
+$('#exam').addEventListener('change',upd);
+$('#exam').addEventListener('submit',e=>{e.preventDefault();const open=exam.reduce((a,q)=>a+q.st.length,0)-document.querySelectorAll('#exam input:checked').length;if(open>0&&!$('#exam').dataset.warned){$('#exam').dataset.warned='1';document.querySelector('.q').scrollIntoView({behavior:'smooth'});document.querySelectorAll('tr[id^=r]').forEach(tr=>{if(!tr.querySelector('input:checked'))tr.classList.add('missing')});$('#prog').textContent=`${open} Aussagen offen – nochmals «Abgeben» klicken, um trotzdem abzugeben`;return}grade(false)});
+}
+</script>
+</body>
+</html>
