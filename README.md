@@ -7,13 +7,22 @@ Kopie der LB1-Unterlagen aus dem TBZ-Repo [ch-tbz-it/Stud/m162](https://gitlab.c
 
 | Ich suche … | Datei |
 |---|---|
+| **schnelle Antwort (zuerst hier!)** | [`Spick/00_KURZSPICK.md`](Spick/00_KURZSPICK.md) |
 | **irgendein Stichwort (Ctrl+F)** | [`ALLES_THEORIE.md`](ALLES_THEORIE.md) – alles in einer Datei |
 | Theorie zusammengefasst, nach Lernzielen | [`Spick/01_Theorie_Spick.md`](Spick/01_Theorie_Spick.md) |
 | eine Prüfungsfrage mit Antwort | [`Spick/02_Fragen_und_Antworten.md`](Spick/02_Fragen_und_Antworten.md) |
 | Lösung zu einem Auftrag | [`Spick/03_Auftraege_Loesungen.md`](Spick/03_Auftraege_Loesungen.md) |
 | Praxisteil Excel Schritt für Schritt | [`Spick/04_Praxis_Excel.md`](Spick/04_Praxis_Excel.md) |
+| Prompt-Log für den Praxisteil | [`Spick/06_Prompt_Log_Vorlage.md`](Spick/06_Prompt_Log_Vorlage.md) |
+| 10 Probeprüfungen mit Lösungen | [`Spick/05_Probepruefungen.md`](Spick/05_Probepruefungen.md) |
 | Übungsdaten und Musterlösungen | [`Spick/Uebungen/`](Spick/Uebungen/) |
 | Original-README des TBZ-Repos | [`README_Original.md`](README_Original.md) |
+
+## LB1 – 07.12.2026, 13:25 Uhr
+
+- **20 Min Theorie**: 8 Fragen, K-Prim (0 Fehler = 1 P., 1 Fehler = ½ P.). Vorgehen: Stichwort aus der Aussage → `00_KURZSPICK.md` oder Ctrl+F in `ALLES_THEORIE.md`.
+- **75 Min Praxis**: CSV/JSON importieren → bereinigen → pro Kategorie auswerten → 3 Diagramme → Datenqualität dokumentieren. Anleitung: `04_Praxis_Excel.md`. KI nur mit **Prompt-Log** (`06_Prompt_Log_Vorlage.md`).
+- Moodle mit Safe Exam Browser, Login vorname.nachname.tbz + Intranet-Passwort.
 
 ## Lernziele LB1
 

@@ -763,6 +763,7 @@ Methode aus dem Unterricht (funktioniert immer, auch wenn Daten nicht nebeneinan
 | nominal | Häufigkeit, **Modus** (häufigster Wert); nur = / ≠ |
 | ordinal | zusätzlich **Median**, Rang, sortieren (< >) |
 | kardinal | zusätzlich **Mittelwert** (Durchschnitt), Differenzen (+ −); Verhältnisskala auch «doppelt so viel» |
+
 - **Mittelwert** ist nur bei **kardinalskalierten** Daten sinnvoll (nicht bei Noten im strengen Sinn, nicht bei Farben).
 - Ein Merkmal kann gleichzeitig **nominal und häufbar** sein (z. B. Hobbys, Social-Media-Plattformen).
 
