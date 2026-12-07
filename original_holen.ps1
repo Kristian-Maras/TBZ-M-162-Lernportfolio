@@ -135,7 +135,7 @@ if ($fail.Count -gt 0) { Write-Host "Nicht geladen: $($fail -join ', ')" -Foregr
 
 # ---------- ALLES_THEORIE.md zusammenbauen ----------
 $utf8 = New-Object System.Text.UTF8Encoding($false)
-$spick = @('Spick\00_KURZSPICK.md','Spick\01_Theorie_Spick.md','Spick\02_Fragen_und_Antworten.md','Spick\03_Auftraege_Loesungen.md','Spick\04_Praxis_Excel.md','Spick\05_Probepruefungen.md')
+$spick = @('00_SPICK.md','Spick\00_KURZSPICK.md','Spick\01_Theorie_Spick.md','Spick\02_Fragen_und_Antworten.md','Spick\03_Auftraege_Loesungen.md','Spick\04_Praxis_Excel.md','Spick\05_Probepruefungen.md')
 $theorie = @(
     'Daten_Formate/StrukturierteDaten.md',
     'Daten_Formate/Dateiformate.md',

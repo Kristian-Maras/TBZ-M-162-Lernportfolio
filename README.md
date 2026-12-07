@@ -3,6 +3,9 @@
 Lernportfolio, Spick und Nachschlagewerk für **M162 Daten analysieren und modellieren – LB1**.
 Kopie der LB1-Unterlagen aus dem TBZ-Repo [ch-tbz-it/Stud/m162](https://gitlab.com/ch-tbz-it/Stud/m162) (Branch KES), plus eigener Spick.
 
+> ## 👉 [**00_SPICK.md – hier starten**](00_SPICK.md)
+> Inhaltsverzeichnis nach Lernziel, Stichwort A–Z und Fragetyp, kurze Abschnitte zu allen 8 Lernzielen + Praxis.
+
 ## Schnellzugriff in der Prüfung
 
 | Ich suche … | Datei |
